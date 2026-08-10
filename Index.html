@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NINJA • Gerador de Sensibilidade</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+        linear-gradient(rgba(0,0,0,.72),rgba(20,0,45,.82)),
+        url("fundo.png") center/cover fixed no-repeat;
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    background:rgba(8,5,15,.90);
+    border:1px solid #8c20ff;
+    border-radius:22px;
+    padding:22px;
+    box-shadow:0 0 30px #6d00ff;
+}
+
+.logo{
+    text-align:center;
+    font-size:31px;
+    font-weight:900;
+    color:#fff;
+    text-shadow:0 0 12px #a600ff;
+}
+
+.sub{
+    text-align:center;
+    color:#c8a9ff;
+    margin:6px 0 20px;
+    font-size:14px;
+}
+
+label{
+    display:block;
+    margin:14px 0 7px;
+    color:#ddd;
+    font-weight:bold;
+}
+
+select{
+    width:100%;
+    padding:13px;
+    border-radius:12px;
+    border:1px solid #7920d9;
+    background:#17101f;
+    color:white;
+    outline:none;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:13px;
+    background:linear-gradient(90deg,#7010ff,#b000ff);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 18px #7b00ff;
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+.resultado{
+    display:none;
+    margin-top:20px;
+    padding:16px;
+    border-radius:15px;
+    background:rgba(40,15,60,.9);
+    border:1px solid #8e27ff;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #392044;
+}
+
+.item:last-child{
+    border-bottom:none;
+}
+
+.valor{
+    color:#c56cff;
+    font-weight:bold;
+}
+
+.aviso{
+    margin-top:18px;
+    text-align:center;
+    padding:10px;
+    border-radius:10px;
+    background:rgba(130,0,255,.12);
+    color:#d7baff;
+    font-size:12px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:11px;
+    color:#8f7a9e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">NINJA FF</div>
+    <div class="sub">GERADOR DE SENSIBILIDADE</div>
+
+    <label>🎮 Plataforma</label>
+    <select id="plataforma">
+        <option value="mobile">📱 Mobile</option>
+        <option value="emulador">🖥️ Emulador</option>
+    </select>
+
+    <label>📱 Modelo do aparelho</label>
+    <select id="modelo">
+        <option>Samsung Galaxy</option>
+        <option>Samsung Galaxy A10</option>
+        <option>Samsung Galaxy A20</option>
+        <option>Samsung Galaxy A30</option>
+        <option>Samsung Galaxy A50</option>
+        <option>Samsung Galaxy A70</option>
+        <option>Samsung Galaxy A12</option>
+        <option>Samsung Galaxy A22</option>
+        <option>Samsung Galaxy A32</option>
+        <option>Samsung Galaxy A52</option>
+        <option>Samsung Galaxy A72</option>
+        <option>Samsung Galaxy M10</option>
+        <option>Samsung Galaxy M20</option>
+        <option>Samsung Galaxy M30</option>
+        <option>Samsung Galaxy M51</option>
+        <option>Motorola Moto G</option>
+        <option>Motorola Moto G20</option>
+        <option>Motorola Moto G30</option>
+        <option>Motorola Moto G60</option>
+        <option>Xiaomi Redmi 9</option>
+        <option>Xiaomi Redmi 10</option>
+        <option>Xiaomi Redmi Note 8</option>
+        <option>Xiaomi Redmi Note 9</option>
+        <option>Xiaomi Redmi Note 10</option>
+        <option>Xiaomi Poco X3</option>
+        <option>Xiaomi Poco X5</option>
+        <option>iPhone</option>
+        <option>iPhone 11</option>
+        <option>iPhone 12</option>
+        <option>iPhone 13</option>
+        <option>iPhone 14</option>
+        <option>iPhone 15</option>
+        <option>Outro aparelho</option>
+    </select>
+
+    <label>⚙️ Perfil</label>
+    <select id="perfil">
+        <option value="equilibrado">Equilibrado</option>
+        <option value="precisao">Precisão</option>
+        <option value="rapido">Rápido</option>
+        <option value="aleatorio">Aleatório</option>
+    </select>
+
+    <button onclick="gerar()">⚡ GERAR SENSIBILIDADE</button>
+
+    <div class="resultado" id="resultado">
+
+        <div class="item">
+            <span>Geral</span>
+            <span class="valor" id="geral">0</span>
+        </div>
+
+        <div class="item">
+            <span>Ponto Vermelho</span>
+            <span class="valor" id="red">0</span>
+        </div>
+
+        <div class="item">
+            <span>Mira 2x</span>
+            <span class="valor" id="mira2">0</span>
+        </div>
+
+        <div class="item">
+            <span>Mira 4x</span>
+            <span class="valor" id="mira4">0</span>
+        </div>
+
+        <div class="item">
+            <span>Mira AWM</span>
+            <span class="valor" id="awm">0</span>
+        </div>
+
+        <div class="item">
+            <span>Olhadinha</span>
+            <span class="valor" id="olhadinha">0</span>
+        </div>
+
+    </div>
+
+    <div class="aviso">
+        ⚠️ Dúvidas? TikTok: <b>@mitico10</b>
+    </div>
+
+    <div class="footer">
+        NINJA • Configuração para treino
+    </div>
+
+</div>
+
+<script>
+
+function numero(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerar(){
+
+    const plataforma =
+        document.getElementById("plataforma").value;
+
+    const perfil =
+        document.getElementById("perfil").value;
+
+    let geral, red, mira2, mira4, awm, olhadinha;
+
+    if(perfil === "precisao"){
+
+        geral = numero(75,90);
+        red = numero(70,88);
+        mira2 = numero(65,82);
+        mira4 = numero(55,75);
+        awm = numero(35,55);
+        olhadinha = numero(70,90);
+
+    }else if(perfil === "rapido"){
+
+        geral = numero(90,100);
+        red = numero(85,100);
+        mira2 = numero(80,98);
+        mira4 = numero(70,92);
+        awm = numero(45,70);
+        olhadinha = numero(85,100);
+
+    }else if(perfil === "aleatorio"){
+
+        geral = numero(60,100);
+        red = numero(60,100);
+        mira2 = numero(50,100);
+        mira4 = numero(40,95);
+        awm = numero(20,75);
+        olhadinha = numero(60,100);
+
+    }else{
+
+        geral = numero(80,95);
+        red = numero(75,92);
+        mira2 = numero(65,88);
+        mira4 = numero(55,80);
+        awm = numero(35,60);
+        olhadinha = numero(75,95);
+    }
+
+    /* Pequena diferença para emulador */
+    if(plataforma === "emulador"){
+        geral = Math.min(100, geral + 3);
+        red = Math.min(100, red + 2);
+    }
+
+    document.getElementById("geral").innerText = geral;
+    document.getElementById("red").innerText = red;
+    document.getElementById("mira2").innerText = mira2;
+    document.getElementById("mira4").innerText = mira4;
+    document.getElementById("awm").innerText = awm;
+    document.getElementById("olhadinha").innerText = olhadinha;
+
+    document.getElementById("resultado").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
